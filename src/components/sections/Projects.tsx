@@ -145,7 +145,7 @@ export default function ProjectsSection() {
           }
 
           if (isMobile) {
-            const cardW = window.innerWidth * 0.75
+            const cardW = Math.min(window.innerWidth * 0.8, 340)
             const gap = 24
 
             // Pull mobile cards center inside the folder initially
@@ -319,20 +319,65 @@ export default function ProjectsSection() {
       {displayProjects.length > 0 && (
         <div
           ref={mobileCarouselRef}
-          className="md:hidden absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-screen h-auto py-12 flex items-center gap-6 px-[12.5vw] pointer-events-none z-[100] snap-x snap-mandatory overflow-x-hidden hide-scrollbar"
+          className="md:hidden absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-screen h-auto py-12 flex items-center gap-6 px-[10vw] pointer-events-none z-[100] snap-x snap-mandatory overflow-x-hidden hide-scrollbar touch-pan-x touch-pan-y"
         >
           {displayProjects.map((project, i) => (
-            <div
+            <a
               key={`mob-${project.id}`}
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               ref={(el) => {
                 mobileCardsRef.current[i] = el
               }}
-              className="shrink-0 w-[75vw] aspect-video snap-center will-change-transform relative z-10 pointer-events-auto"
+              className="shrink-0 w-[80vw] max-w-[340px] h-[370px] snap-center will-change-transform relative z-10 pointer-events-auto block rounded-[24px] overflow-hidden border border-white/15 bg-[#111111] shadow-[0_20px_40px_rgba(0,0,0,0.6)] group text-left"
             >
-              <div className="w-full h-full rounded-[24px] md:rounded-[28px] overflow-hidden border border-white/10 bg-[#111111]/80 backdrop-blur-md shadow-[0_15px_35px_rgba(0,0,0,0.4)] transition-all duration-500">
-                <img src={project.image} alt={project.title} className="w-full h-full object-cover" loading="lazy" />
+              {/* Project Image */}
+              <img
+                src={project.image}
+                alt={project.title}
+                className="w-full h-full object-cover transition-transform duration-500 group-active:scale-105"
+                loading="lazy"
+              />
+
+              {/* Permanent Gradient Overlay for Mobile */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent flex flex-col justify-end p-5">
+                {/* Year badge top */}
+                <div className="absolute top-4 right-4 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full text-[9px] font-mono font-medium text-white/80 border border-white/10 uppercase">
+                  {project.year || 2025}
+                </div>
+
+                {/* Title */}
+                <h3 className="text-white font-bold text-base leading-tight mb-1 drop-shadow-sm">
+                  {project.title}
+                </h3>
+
+                {/* Description snippet */}
+                <p className="text-slate-300 text-[11px] line-clamp-2 leading-relaxed mb-3">
+                  {project.description}
+                </p>
+
+                {/* Tags */}
+                <div className="flex flex-wrap gap-1 mb-3.5">
+                  {project.tags.slice(0, 3).map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-white/10 bg-white/10 backdrop-blur-sm px-2 py-0.5 text-[9px] font-medium text-white/90"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Live project button indicator */}
+                <div className="flex items-center justify-between w-full bg-[#dc2626] border border-red-500/40 px-3.5 py-2 rounded-xl text-xs font-semibold text-white shadow-lg active:scale-98 transition-transform">
+                  <span>Explore Live Project</span>
+                  <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  </svg>
+                </div>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       )}
