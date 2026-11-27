@@ -1,17 +1,8 @@
 import { Project } from '@/lib/types'
 
 export const projects: Project[] = [
-    {
-        id: '1',
-        title: 'ShopFlow-ECommerce',
-        description:
-            'Production-grade e-commerce platform featuring centralized state via Redux Toolkit, server-state caching with React Query, and a fully responsive storefront styled with Tailwind CSS.',
-        tags: ['React', 'Redux Toolkit', 'React Query', 'Tailwind CSS'],
-        image: '/img/projects/project-01.jpg',
-        liveUrl: 'https://shopflow-ecommerce.netlify.app/',
-        featured: true,
-        year: 2024,
-    },
+    
+    
     
     {
         id: '4',
@@ -66,14 +57,26 @@ export const projects: Project[] = [
         year: 2025,
     },
     {
-        id: '7',
-        title: 'Meal-Explorer',
+        id: '1',
+        title: 'ShopFlow-ECommerce',
         description:
-            'Recipe discovery app with optimized API fetching, category-based filtering, detailed cooking instructions, and responsive card layouts styled with Tailwind CSS.',
-        tags: ['React', 'REST API', 'Tailwind CSS', 'Filtering'],
-        image: '/img/projects/project-08.jpg',
-        liveUrl: 'https://meal25explorer.netlify.app/',
-        year: 2025,
+            'Production-grade e-commerce platform featuring centralized state via Redux Toolkit, server-state caching with React Query, and a fully responsive storefront styled with Tailwind CSS.',
+        tags: ['React', 'Redux Toolkit', 'React Query', 'Tailwind CSS'],
+        image: '/img/projects/project-01.png',
+        liveUrl: 'https://shopflow-alpha.vercel.app/',
+        featured: true,
+        year: 2024,
+    },
+    {
+        id: '18',
+        title: 'XSPEED — Express Logistics',
+        description:
+            'The fastest regional and international express logistics in Egypt and MENA. Real-time telemetry tracking, competitive freight rates, and 220+ global trade corridors.',
+        tags: ['Next.js', 'Redux Toolkit', 'React Query', 'Tailwind CSS'],
+        image: '/img/projects/project-18.png',
+        liveUrl: 'https://exspeeds.com',
+        featured: true,
+        year: 2026,
     },
     {
         id: '8',
@@ -94,7 +97,7 @@ export const allProjects: Project[] = [
         description:
             'Production-grade e-commerce platform featuring centralized state via Redux Toolkit, server-state caching with React Query, and a fully responsive storefront styled with Tailwind CSS.',
         tags: ['React', 'Redux Toolkit', 'React Query', 'Tailwind CSS'],
-        image: '/img/projects/project-01.jpg',
+        image: '/img/projects/project-01.png',
         liveUrl: 'https://shopflow-ecommerce.netlify.app/',
         featured: true,
         year: 2024,
