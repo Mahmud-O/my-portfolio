@@ -34,15 +34,6 @@ export default function ProjectsSection() {
 
   // Effect to initialize GSAP scroll-triggered animations
   useEffect(() => {
-    // Reduced motion: no folder animation — cards render visible, carousel scrollable.
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setFolderOpen(true)
-      if (mobileCarouselRef.current) {
-        mobileCarouselRef.current.style.overflowX = 'auto'
-        mobileCarouselRef.current.style.pointerEvents = 'auto'
-      }
-      return
-    }
     let ctx = gsap.context(() => {
       // Set initial folder stacking center coordinates
       gsap.set([folderBackRef.current, folderFrontRef.current], {
@@ -251,12 +242,10 @@ export default function ProjectsSection() {
     >
       {/* Background Typography */}
       <div className="absolute top-0 left-0 w-full flex items-start justify-center pointer-events-none z-0 pt-1 md:pt-0">
-        <div className="text-[clamp(2.5rem,12vw,22vw)] font-black text-white/30 tracking-tighter leading-none whitespace-nowrap uppercase" aria-hidden="true">
+        <h1 className="text-[15vw] sm:text-[18vw] md:text-[22vw] font-black text-white/30 tracking-tighter leading-none whitespace-nowrap uppercase">
           My Work
-        </div>
+        </h1>
       </div>
-
-      <h2 className="sr-only">Featured projects — 8 live web apps built with React, Next.js and the MERN stack</h2>
 
       {/* Crimson Ambient Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[50vw] h-[50vw] bg-[#dc2626]/10 rounded-full blur-[140px] pointer-events-none z-0" />
@@ -291,7 +280,7 @@ export default function ProjectsSection() {
                   style={{ zIndex: folderOpen ? 70 + i : 10 + i }}
                 >
                   <div className="w-full h-full rounded-[24px] md:rounded-[28px] overflow-hidden border border-white/10 bg-[#111111]/80 backdrop-blur-md shadow-[0_15px_35px_rgba(0,0,0,0.4)] transition-all duration-500 group hover:scale-[1.03] hover:shadow-[0_30px_60px_rgba(220,38,38,0.2)] hover:-translate-y-2 cursor-pointer relative z-10 will-change-transform">
-                    <img src={project.image} alt={project.title} width={900} height={434} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                    <img src={project.image} alt={project.title} className="w-full h-full object-cover" loading="lazy" />
                     
                     {/* Explore Overlay */}
                     <a
@@ -347,9 +336,6 @@ export default function ProjectsSection() {
               <img
                 src={project.image}
                 alt={project.title}
-                width={900}
-                height={434}
-                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-500 group-active:scale-105"
                 loading="lazy"
               />

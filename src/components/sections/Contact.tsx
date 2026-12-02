@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import emailjs from '@emailjs/browser'
 import { FaCircleCheck, FaLinkedin, FaFacebookF, FaGithub } from 'react-icons/fa6'
-import { IoLogoWhatsapp, IoMdMail } from 'react-icons/io'
+import { IoLogoWhatsapp } from 'react-icons/io'
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
@@ -50,40 +50,22 @@ export default function ContactSection() {
     <div id="contact" className="relative z-20 w-full bg-black">
       <section
         ref={sectionRef}
-        className="w-full bg-[#050505] rounded-t-2xl border-t border-white/5 min-h-screen flex flex-col items-center justify-center py-20 md:py-32 px-4 overflow-hidden relative"
+        className="w-full bg-[#050505] rounded-t-2xl border-t border-white/5 min-h-screen flex flex-col items-center justify-center py-32 px-4 overflow-hidden relative"
       >
-        {/* Big Bold Background Font — decorative, not a heading */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none select-none" aria-hidden="true">
-          <div className="text-[clamp(3rem,20vw,25vw)] font-black text-white whitespace-nowrap tracking-tighter leading-none">
+        {/* Big Bold Background Font */}
+        <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none select-none">
+          <h1 className="text-[25vw] font-black text-white  whitespace-nowrap tracking-tighter leading-none">
             CONNECT
-          </div>
+          </h1>
         </div>
 
         {/* Foreground Title */}
-        <h2 className="text-[clamp(2.5rem,12vw,8vw)] font-black text-white tracking-tighter leading-none mb-4 uppercase text-center relative z-10">
-          Let&rsquo;s Talk
+        <h2 className="text-[12vw] md:text-[8vw] font-black text-white tracking-tighter leading-none mb-16 uppercase text-center relative z-10">
+          Let's Talk
         </h2>
-        <p className="text-slate-400 text-base md:text-lg text-center relative z-10 mb-6 max-w-xl px-4">
-          Tell me about your project — I reply to every message.
-        </p>
-        <a
-          href="mailto:mahmoud4h5@gmail.com"
-          className="text-[#ef4444] hover:text-white text-base md:text-lg font-semibold relative z-10 mb-14 break-all transition-colors"
-        >
-          mahmoud4h5@gmail.com
-        </a>
 
-        {/* Circular Contact Buttons (Email, WhatsApp, LinkedIn, Facebook, GitHub) */}
-        <div className="flex flex-wrap justify-center gap-4 sm:gap-5 md:gap-10 w-full max-w-4xl relative z-10 mb-14 md:mb-20 px-4">
-          {/* Email */}
-          <a
-            href="mailto:mahmoud4h5@gmail.com"
-            className="w-16 h-16 sm:w-20 sm:h-20 md:w-[12vw] md:h-[12vw] max-w-[180px] max-h-[180px] rounded-full border-2 md:border-[3px] border-[#dc2626]/40 flex items-center justify-center transition-all duration-500 hover:scale-[1.08] hover:border-[#dc2626] hover:bg-[#dc2626] hover:shadow-[0_0_40px_rgba(220,38,38,0.5)] group bg-transparent text-[#dc2626] hover:text-white"
-            aria-label="Email Mahmoud"
-          >
-            <IoMdMail className="w-1/2 h-1/2 transition-colors duration-500" />
-          </a>
-
+        {/* Circular Contact Buttons (LinkedIn, Facebook, WhatsApp, GitHub) */}
+        <div className="flex flex-wrap justify-center gap-5 md:gap-10 w-full max-w-4xl relative z-10 mb-20 px-4">
           {/* WhatsApp */}
           <a
             href="https://wa.me/201016074277"
@@ -162,7 +144,7 @@ export default function ContactSection() {
                     onChange={handleChange}
                     placeholder="Your Name"
                     required
-                    className="w-full bg-bg-surface/80 border border-white/10 rounded-xl px-6 py-4 min-h-12 text-base text-white placeholder-white/30 focus:outline-none focus:border-[#dc2626] focus:bg-[#151515] transition-all"
+                    className="w-full bg-bg-surface/80 border border-white/10 rounded-xl px-6 py-4 text-white placeholder-white/30 focus:outline-none focus:border-[#dc2626] focus:bg-[#151515] transition-all"
                   />
                 </div>
                 <div className="flex flex-col gap-1.5 flex-1">
@@ -173,7 +155,7 @@ export default function ContactSection() {
                     onChange={handleChange}
                     placeholder="Your Email"
                     required
-                    className="w-full bg-bg-surface/80 border border-white/10 rounded-xl px-6 py-4 min-h-12 text-base text-white placeholder-white/30 focus:outline-none focus:border-[#dc2626] focus:bg-[#151515] transition-all"
+                    className="w-full bg-bg-surface/80 border border-white/10 rounded-xl px-6 py-4 text-white placeholder-white/30 focus:outline-none focus:border-[#dc2626] focus:bg-[#151515] transition-all"
                   />
                 </div>
               </div>
@@ -185,7 +167,7 @@ export default function ContactSection() {
                   placeholder="Your Message..."
                   required
                   rows={4}
-                  className="w-full bg-bg-surface/80 border border-white/10 rounded-xl px-6 py-4 text-base text-white placeholder-white/30 focus:outline-none focus:border-[#dc2626] focus:bg-[#151515] transition-all resize-none"
+                  className="w-full bg-bg-surface/80 border border-white/10 rounded-xl px-6 py-4 text-white placeholder-white/30 focus:outline-none focus:border-[#dc2626] focus:bg-[#151515] transition-all resize-none"
                 />
               </div>
 
@@ -198,7 +180,7 @@ export default function ContactSection() {
               <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="bg-[#dc2626] hover:bg-[#ef4444] text-white font-bold uppercase tracking-widest py-5 min-h-14 rounded-xl hover:shadow-[0_0_30px_rgba(220,38,38,0.45)] transition-all flex items-center justify-center gap-3 text-sm disabled:opacity-50"
+                className="bg-[#dc2626] hover:bg-[#ef4444] text-white font-bold uppercase tracking-widest py-5 rounded-xl hover:shadow-[0_0_30px_rgba(220,38,38,0.45)] transition-all flex items-center justify-center gap-3 text-sm disabled:opacity-50"
               >
                 {status === 'loading' ? (
                   <>

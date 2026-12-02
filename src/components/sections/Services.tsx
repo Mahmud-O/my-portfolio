@@ -224,20 +224,19 @@ export default function ServicesSection() {
       {/* Watermark Titles */}
       <div className="absolute top-10 md:top-0 left-0 w-full h-fit md:h-full flex items-start md:items-center justify-center z-0 pointer-events-none select-none">
         {displayServices.map((_, i) => (
-          <div
+          <h1
             key={`text-${i}`}
             ref={(el) => {
               textRefs.current[i] = el
             }}
-            aria-hidden="true"
-            className="absolute text-[clamp(2.5rem,16vw,18vw)] font-black uppercase text-white/10 md:text-transparent leading-none tracking-tighter mix-blend-overlay"
+            className="absolute text-[22vw] md:text-[18vw] font-black uppercase text-white/10 md:text-transparent leading-none tracking-tighter mix-blend-overlay"
             style={{
               WebkitTextStroke: '2px rgba(255,255,255,0.15)',
               opacity: 0,
             }}
           >
             SERVICES
-          </div>
+          </h1>
         ))}
       </div>
 
@@ -387,12 +386,8 @@ function ServiceCard({ service, index }: { service: ServiceItem; index: number }
       {/* Full Card Image (wow_portfolio style) */}
       <div className="w-full h-full rounded-[20px] overflow-hidden relative z-10 select-none">
         <img
-          src={service.image}
+          src={service.image || `/img/projects/project-0${(index % 12) + 1}.jpg`}
           alt={service.title}
-          width={640}
-          height={640}
-          loading="lazy"
-          decoding="async"
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
         />
         
@@ -412,7 +407,7 @@ function ServiceCard({ service, index }: { service: ServiceItem; index: number }
         {/* Bottom Title Overlay (Glassmorphism caption) */}
         <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl border border-white/10 bg-black/60 backdrop-blur-md z-30 transition-all duration-300 translate-y-1 group-hover:translate-y-0">
           <h3 className="text-sm md:text-base font-bold text-white mb-1">{service.title}</h3>
-          <p className="text-slate-300 text-xs leading-relaxed line-clamp-2 mb-2">{service.description}</p>
+          <p className="text-slate-300 text-[10px] md:text-xs leading-relaxed line-clamp-2 mb-2">{service.description}</p>
           {/* Feature badge tags list */}
           <div className="flex flex-wrap gap-1 mt-2">
             {service.features.map((feat) => (

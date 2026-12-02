@@ -42,7 +42,7 @@ function TestimonialCard({ card }: { card: Testimonial }) {
   return (
     <div className="p-5 rounded-xl mx-4 shadow-lg hover:shadow-crimson-500/5 transition-all duration-300 w-80 shrink-0 bg-[#111111] border border-white/[0.06] flex flex-col justify-between">
       <div className="flex gap-3">
-        <img className="w-11 h-11 rounded-full object-cover border border-white/10" src={card.image} alt={card.name} width={44} height={44} loading="lazy" decoding="async" />
+        <img className="w-11 h-11 rounded-full object-cover border border-white/10" src={card.image} alt={card.name} />
         <div className="flex flex-col justify-center">
           <div className="flex items-center gap-1.5">
             <p className="font-semibold text-sm text-white">{card.name}</p>
@@ -54,7 +54,7 @@ function TestimonialCard({ card }: { card: Testimonial }) {
           <span className="text-xs text-slate-500">{card.handle}</span>
         </div>
       </div>
-      <p className="text-[15px] pt-4 text-slate-300 leading-relaxed">{card.text}</p>
+      <p className="text-sm pt-4 text-slate-300 leading-relaxed">{card.text}</p>
     </div>
   )
 }
@@ -132,11 +132,12 @@ export default function WelcomeSection() {
     <section
       ref={sectionRef}
       id="welcome"
-      className="relative w-full bg-transparent text-white flex flex-col items-center justify-start overflow-hidden pointer-events-none"
+      className="relative w-full h-[200vh] bg-transparent text-white flex flex-col items-center justify-start overflow-hidden pointer-events-none"
     >
-      {/* Screen 1: Welcome Watermark Banner — compact on mobile, full screen on desktop */}
-      <div className="w-full h-[55svh] md:h-screen text-center z-0 flex flex-col items-center justify-center relative">
-        <h2 className="welcome-huge-text text-[clamp(2.5rem,18vw,14vw)] font-black uppercase tracking-tighter text-white leading-none whitespace-nowrap px-4">
+      {/* Screen 1: Welcome Watermark Banner */}
+      
+      <div className="w-full h-screen text-center z-0 flex flex-col items-center justify-center relative">
+        <h2 className="welcome-huge-text text-[28vw] sm:text-[20vw] md:text-[14vw] font-black uppercase tracking-tighter text-white leading-none whitespace-nowrap px-4">
           WELCOME
         </h2>
         <p className="welcome-huge-text mt-2 text-zinc-500 font-medium tracking-widest uppercase text-xs md:text-base">
@@ -186,7 +187,7 @@ export default function WelcomeSection() {
           <div className="marquee-row w-full mx-auto max-w-[100vw] overflow-hidden relative">
             <div className="absolute left-0 top-0 h-full w-20 md:w-32 z-10 pointer-events-none bg-gradient-to-r from-black to-transparent" />
             <div className="marquee-inner flex transform-gpu min-w-[200%]">
-              {[...testimonialsData, ...testimonialsData].map((card, index) => (
+              {[...testimonialsData, ...testimonialsData, ...testimonialsData, ...testimonialsData].map((card, index) => (
                 <TestimonialCard key={`t1-${index}`} card={card} />
               ))}
             </div>
@@ -197,7 +198,7 @@ export default function WelcomeSection() {
           <div className="marquee-row w-full mx-auto max-w-[100vw] overflow-hidden relative">
             <div className="absolute left-0 top-0 h-full w-20 md:w-32 z-10 pointer-events-none bg-gradient-to-r from-black to-transparent" />
             <div className="marquee-inner marquee-reverse flex transform-gpu min-w-[200%]">
-              {[...testimonialsData, ...testimonialsData].map((card, index) => (
+              {[...testimonialsData, ...testimonialsData, ...testimonialsData, ...testimonialsData].map((card, index) => (
                 <TestimonialCard key={`t2-${index}`} card={card} />
               ))}
             </div>

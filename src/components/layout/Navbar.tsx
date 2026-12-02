@@ -129,10 +129,9 @@ style={{
           </div>
 
           <button
-            className="md:hidden min-w-11 min-h-11 p-2 text-slate-400 hover:text-white transition-colors rounded-lg hover:bg-white/5 flex items-center justify-center"
+            className="md:hidden p-2 text-slate-400 hover:text-white transition-colors rounded-lg hover:bg-white/5"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
-            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <FaXmark size={20} /> : <FaBars size={20} />}
           </button>

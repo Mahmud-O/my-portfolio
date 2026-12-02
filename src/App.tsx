@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from 'react'
 import Navbar from './components/layout/Navbar'
 import HeroSection from './components/sections/Hero'
 import Preloader from './components/ui/Preloader'
@@ -11,21 +11,65 @@ import ExperienceSection from './components/sections/Experience'
 import ServicesSection from './components/sections/Services'
 import ProjectsSection from './components/sections/Projects'
 import ContactSection from './components/sections/Contact'
-import { WhyHireMe } from './components/sections/WhyHireMe'
 import Footer from './components/layout/Footer'
 
 const BackToTopLazy = lazy(() => import('./components/ui/BackToTop'))
 
-const VISITED_KEY = 'mo-portfolio-visited'
+// type DeferredSectionProps = {
+//   id: string
+//   component: ComponentType
+//   rootMargin?: string
+// }
 
-function shouldShowPreloader(): boolean {
-  try {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
-    return !sessionStorage.getItem(VISITED_KEY)
-  } catch {
-    return true
-  }
-}
+// function DeferredSection({
+//   id,
+//   component: Component,
+//   rootMargin = '0px',
+// }: DeferredSectionProps) {
+//   const ref = useRef<HTMLElement>(null)
+//   const [shouldLoad, setShouldLoad] = useState(false)
+
+//   useEffect(() => {
+//     if (shouldLoad) return
+
+//     const node = ref.current
+//     if (!node) return
+
+//     const observer = new IntersectionObserver(
+//       ([entry]) => {
+//         if (entry.isIntersecting) {
+//           setShouldLoad(true)
+//           observer.disconnect()
+//         }
+//       },
+//       { rootMargin }
+//     )
+
+//     observer.observe(node)
+//     return () => observer.disconnect()
+//   }, [rootMargin, shouldLoad])
+
+//   useEffect(() => {
+//     if (shouldLoad) {
+//       const timer = setTimeout(() => {
+//         import('gsap/ScrollTrigger').then(({ ScrollTrigger }) => {
+//           ScrollTrigger.refresh()
+//         })
+//       }, 250)
+//       return () => clearTimeout(timer)
+//     }
+//   }, [shouldLoad])
+
+//   if (!shouldLoad) {
+//     return <section id={id} ref={ref} className="min-h-screen bg-black" />
+//   }
+
+//   return (
+//     <Suspense fallback={<section id={id} className="min-h-screen bg-black" />}>
+//       <Component />
+//     </Suspense>
+//   )
+// }
 
 function DeferredBackToTop() {
   const [shouldLoad, setShouldLoad] = useState(false)
@@ -52,22 +96,12 @@ function DeferredBackToTop() {
 }
 
 function App() {
-  // Order: the original fixed full-screen PORTFOLIO canvas sits above the
-  // Hero until the user scrolls — that is the original behaviour. The
-  // preloader runs at most ~1s and is skipped on repeat visits.
-  // ContactSection is the single contact section — no duplicate CTA band.
-  const [showPreloader] = useState(shouldShowPreloader)
-  const [isSiteLoaded, setIsSiteLoaded] = useState(!showPreloader)
+  const [isSiteLoaded, setIsSiteLoaded] = useState(false)
 
   useEffect(() => {
     if (isSiteLoaded) {
       window.__portfolioLoaded = true
       window.dispatchEvent(new Event('portfolio-loaded'))
-      try {
-        sessionStorage.setItem(VISITED_KEY, '1')
-      } catch {
-        /* sessionStorage unavailable — preloader simply runs next time */
-      }
     }
   }, [isSiteLoaded])
 
@@ -78,12 +112,13 @@ function App() {
   return (
     <>
       <AnimatePresence mode="wait">
-        {showPreloader && !isSiteLoaded && (
+        {!isSiteLoaded && (
           <Preloader onComplete={handlePreloaderComplete} />
         )}
       </AnimatePresence>
       <div className="min-h-screen font-inter antialiased bg-black relative">
         <SmoothScroll />
+        {/* <ScrollHUDTracker /> */}
         <Navbar />
 
         {/* Fixed Background Layer for Flashlight Portfolio Reveal */}
@@ -98,9 +133,9 @@ function App() {
           <ExperienceSection />
         </main>
 
+        {/* Natural Sibling Sections to prevent GSAP pinning conflicts */}
         <ProjectsSection />
         <ServicesSection />
-        <WhyHireMe />
         <ContactSection />
         <Footer />
         <DeferredBackToTop />

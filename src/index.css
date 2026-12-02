@@ -125,36 +125,6 @@
     overflow-x: hidden;
   }
 
-  /* ── Mobile-first (360–390px is the primary target) ───────────── */
-  html, body {
-    overflow-x: clip; /* no horizontal scroll from giant headings / marquees */
-  }
-
-  img, video, svg {
-    max-width: 100%;
-  }
-
-  /* 16px+ form text on mobile prevents iOS auto-zoom on focus */
-  input, textarea, select {
-    font-size: 16px;
-  }
-
-  a, button {
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  /* Respect reduced motion globally: kill looping / entrance animation */
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Space Grotesk', system-ui, sans-serif;
     font-weight: 700;
