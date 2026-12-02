@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 
-const PROFILE_IMAGE_SRC = '/img/gen/modern style 3.png'
+const PROFILE_IMAGE_SRC = '/img/gen/modern-style-3.webp'
 
 export default function PortfolioReveal() {
   const sectionRef = useRef<HTMLDivElement>(null)
@@ -23,6 +23,9 @@ export default function PortfolioReveal() {
   useEffect(() => {
     const section = sectionRef.current
     if (!section || !cropBoxRef.current || !holeRectRef.current) return
+
+    // Respect reduced-motion: no cursor-follow animation at all.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     // Set initial state
     gsap.set([cropBoxRef.current, holeRectRef.current], {
@@ -84,15 +87,15 @@ export default function PortfolioReveal() {
   // Shared inner content structure
   const contentJSX = (
     <>
-      {/* Background Typography */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10 select-none">
-        <h1 className="text-[18vw] font-black text-white leading-none tracking-tighter">
+      {/* Background Typography — decorative, not a heading */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10 select-none" aria-hidden="true">
+        <div className="text-[18vw] font-black text-white leading-none tracking-tighter">
           PO
           <span className="text-transparent [-webkit-text-stroke:4px_#dc2626]">R</span>
           TF
           <span className="text-transparent [-webkit-text-stroke:4px_#dc2626]">O</span>
           LIO
-        </h1>
+        </div>
       </div>
 
       {/* Center Image Content */}
@@ -101,6 +104,10 @@ export default function PortfolioReveal() {
           <img
             src={PROFILE_IMAGE_SRC}
             alt="Portfolio Portrait"
+            width={551}
+            height={560}
+            loading="lazy"
+            decoding="async"
             className="w-full h-auto border-4 border-white/15 shadow-2xl rounded-2xl"
           />
         </div>
@@ -180,13 +187,13 @@ export default function PortfolioReveal() {
         <div className="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-[#dc2626] border border-white" />
       </div>
 
-      {/* Layer 5: Color Selector Panel */}
-      <div className="absolute bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-3 md:gap-4 p-3 md:p-4 bg-transparent pointer-events-auto">
+      {/* Layer 5: Color Selector Panel — 40px touch targets on mobile, clear of content */}
+      <div className="absolute bottom-6 md:bottom-12 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-3 md:gap-4 p-3 md:p-4 bg-transparent pointer-events-auto">
         {colors.map((color) => (
           <button
             key={color}
             onClick={() => setBgColor(color)}
-            className={`w-6 h-6 md:w-8 md:h-8 rounded-full shadow-md transition-all duration-300 hover:scale-110 ${color} ${
+            className={`w-10 h-10 md:w-8 md:h-8 rounded-full shadow-md transition-all duration-300 hover:scale-110 ${color} ${
               bgColor === color
                 ? 'scale-110 ring-4 ring-white/60 shadow-[0_0_15px_rgba(220,38,38,0.5)]'
                 : 'border-2 border-white/40 hover:border-white'
@@ -195,6 +202,9 @@ export default function PortfolioReveal() {
           />
         ))}
       </div>
+      <p className="absolute bottom-1 left-1/2 -translate-x-1/2 z-[60] text-[10px] tracking-[0.25em] uppercase text-white/40 pointer-events-none">
+        Move your cursor to reveal
+      </p>
     </section>
   )
 }

@@ -1,4 +1,4 @@
-const OFFICIAL_LOGO_SRC = '/img/Mahmoud Osama Logo.svg'
+const OFFICIAL_LOGO_SRC = '/img/mahmoud-osama-logo.svg'
 
 interface LogoProps {
   size?: number

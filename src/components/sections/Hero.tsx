@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { FaGithub, FaLinkedin, FaFacebookF } from 'react-icons/fa6'
-import { IoLogoWhatsapp } from 'react-icons/io'
+import { IoLogoWhatsapp, IoMdMail } from 'react-icons/io'
 import { ParallaxOrb } from '@/components/ui/ParallaxOrb'
 
-const PROFILE_IMAGE_SRC = '/img/gen/modern style 1.png'
+const PROFILE_IMAGE_SRC = '/img/gen/modern-style-1.webp'
+
+const ROLES = ['Developer', 'Freelancer', 'Designer', 'Creator', 'Developer']
 
 export default function HeroSection() {
   const [profileImageAvailable, setProfileImageAvailable] = useState(true)
@@ -20,8 +22,28 @@ export default function HeroSection() {
     let mounted = true
     let cleanup: (() => void) | undefined
     let hasLoadedListener = false
+    let animated = false
+
+    const showAll = () => {
+      // Fallback: never leave the hero invisible (e.g. animation lib fails).
+      ;[subRef, portraitRef, descRef, ctaRef, scrollRef].forEach((r) => {
+        if (r.current) r.current.style.opacity = '1'
+      })
+      containerRef.current
+        ?.querySelectorAll('.hero-heading-line')
+        .forEach((el) => ((el as HTMLElement).style.opacity = '1'))
+    }
 
     const runAnimation = async () => {
+      if (animated) return
+      animated = true
+
+      // Reduced motion: show everything instantly, no parallax.
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        showAll()
+        return
+      }
+
       const { default: gsap } = await import('gsap')
       const { ScrollTrigger } = await import('gsap/ScrollTrigger')
       gsap.registerPlugin(ScrollTrigger)
@@ -107,8 +129,14 @@ export default function HeroSection() {
       ? window.requestIdleCallback(checkAndStart, { timeout: 1500 })
       : window.setTimeout(checkAndStart, 250)
 
+    // Safety net: if the animation never fires, show the hero anyway.
+    const safetyId = window.setTimeout(() => {
+      if (!animated) showAll()
+    }, 3000)
+
     return () => {
       mounted = false
+      window.clearTimeout(safetyId)
       if (window.cancelIdleCallback) {
         window.cancelIdleCallback(idleId)
       } else {
@@ -122,7 +150,7 @@ export default function HeroSection() {
   }, [])
 
   return (
-    <section id="hero" ref={containerRef} className="relative min-h-screen flex flex-col items-center justify-center bg-grid">
+    <section id="hero" ref={containerRef} className="relative min-h-svh flex flex-col items-center justify-center bg-grid">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <ParallaxOrb
           className="anim-orb-1 absolute rounded-full opacity-30 w-75 h-75 sm:w-100 sm:h-100 md:w-125 md:h-125 lg:w-150 lg:h-150 xl:w-175 xl:h-175"
@@ -159,7 +187,7 @@ export default function HeroSection() {
         />
       </div>
 
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12 h-full pt-20 pb-6 lg:pt-24 lg:pb-12">
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 sm:px-6 md:px-12 flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-12 h-full pt-24 pb-8 lg:pt-24 lg:pb-12">
         <div ref={textRef} className="w-full lg:w-[55%] flex flex-col items-start justify-center text-white z-20 h-full will-change-transform">
           <div ref={subRef} style={{ opacity: 0 }} className="mb-4 text-left">
             <span className="inline-block text-[#dc2626] text-xs sm:text-sm font-bold tracking-[0.3em] uppercase">
@@ -168,17 +196,14 @@ export default function HeroSection() {
           </div>
 
           <div className="flex flex-col mb-6 w-full text-left hero-heading-line" style={{ opacity: 0 }}>
-            <div className="leading-[0.85] pb-1">
-              <h1 className="text-[10vw] lg:text-[5.5rem] xl:text-[6.5rem] font-black uppercase tracking-tighter text-white">
-                Hello, I'm
-              </h1>
-            </div>
-            <div className="leading-[0.85] pb-1">
-              <h1 className="text-[10vw] lg:text-[5.5rem] xl:text-[6.5rem] font-black uppercase tracking-tighter text-white">
-                Mahmoud Osama
-              </h1>
-            </div>
-            <div className="leading-[0.85] pb-1 overflow-hidden h-[9.5vw] lg:h-[4.8rem] xl:h-[5.8rem] relative">
+            <p className="leading-[0.95] pb-1 text-[clamp(2.5rem,10vw,6.5rem)] font-black uppercase tracking-tighter text-white">
+              Hello, I&rsquo;m
+            </p>
+            {/* The single H1 on the page */}
+            <h1 className="leading-[0.95] pb-1 text-[clamp(2.5rem,10vw,6.5rem)] font-black uppercase tracking-tighter text-white">
+              Mahmoud Osama
+            </h1>
+            <div className="leading-[0.95] pb-1 overflow-hidden h-[clamp(2.5rem,10vw,6.5rem)] relative" aria-hidden="true">
               <style dangerouslySetInnerHTML={{__html: `
                 @keyframes text-roll {
                   0%, 20% { transform: translateY(0%); }
@@ -190,34 +215,68 @@ export default function HeroSection() {
                 .animate-text-roll {
                   animation: text-roll 8s cubic-bezier(0.25, 1, 0.5, 1) infinite;
                 }
+                @media (prefers-reduced-motion: reduce) {
+                  .animate-text-roll { animation: none; }
+                }
               `}} />
               <div className="animate-text-roll flex flex-col">
-                {['Developer', 'Freelancer', 'Designer', 'Creator', 'Developer'].map((text, idx) => (
-                  <h1
+                {ROLES.map((text, idx) => (
+                  <span
                     key={idx}
-                    className="text-[10vw] lg:text-[5.5rem] xl:text-[6.5rem] font-black uppercase tracking-tighter text-transparent [-webkit-text-stroke:2px_#dc2626] m-0 p-0 pb-1 leading-[0.85]"
+                    className="text-[clamp(2.5rem,10vw,6.5rem)] font-black uppercase tracking-tighter text-transparent [-webkit-text-stroke:2px_#dc2626] m-0 p-0 pb-1 leading-[0.95] block"
                   >
                     {text}
-                  </h1>
+                  </span>
                 ))}
               </div>
             </div>
+            <span className="sr-only">Developer, Freelancer, Designer, Creator</span>
           </div>
 
-          <div className="mb-8 max-w-lg text-left">
-            <p ref={descRef} style={{ opacity: 0 }} className="text-slate-400 text-sm md:text-base leading-relaxed font-medium">
-              Passionate Web Developer crafting modern, interactive, and premium MERN stack web applications with rich animations and responsive layouts.
+          <div className="mb-6 max-w-lg text-left">
+            <p ref={descRef} style={{ opacity: 0 }} className="text-slate-300 text-base md:text-lg leading-relaxed font-medium">
+              I build fast, full-stack web apps that turn visitors into customers — Next.js, React 19 &amp; TypeScript, Node.js, PostgreSQL and MongoDB, shipped responsive and SEO-ready.
             </p>
           </div>
 
+          {/* Primary CTAs — thumb-friendly, min 48px tall */}
           <div
             ref={ctaRef}
-            className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-10 sm:mb-16 lg:mb-0 select-none"
+            className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3 mb-6 w-full sm:w-auto select-none"
             style={{ opacity: 0 }}
           >
-            {/* WhatsApp */}
             <a
-              href="https://wa.me/+201016074277"
+              href="#projects"
+              className="btn-primary min-h-12 justify-center px-7 text-base"
+            >
+              View My Work
+            </a>
+            <a
+              href="#contact"
+              className="btn-secondary min-h-12 justify-center px-7 text-base"
+            >
+              Hire Me — Let&rsquo;s Talk
+            </a>
+          </div>
+
+          {/* Trust strip — facts already in the repo */}
+          <p className="text-slate-400 text-sm md:text-base mb-8 font-medium">
+            Freelance since 2025 <span className="text-[#dc2626] mx-1">•</span> 8+ featured projects{' '}
+            <span className="text-[#dc2626] mx-1">•</span> Next.js, React 19 &amp; TypeScript
+          </p>
+
+          {/* Socials — 5 confirmed only, 48px tap targets */}
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 select-none">
+            <a
+              href="mailto:mahmoud4h5@gmail.com"
+              className="w-12 h-12 rounded-full bg-white/3 border border-white/10 flex items-center justify-center transition-all duration-300 hover:bg-[#dc2626] hover:border-[#dc2626] hover:shadow-[0_0_20px_rgba(220,38,38,0.4)] group"
+              aria-label="Email Mahmoud"
+            >
+              <IoMdMail className="w-5 h-5 text-white transition-colors" />
+            </a>
+
+            <a
+              href="https://wa.me/201016074277"
               target="_blank"
               rel="noreferrer"
               className="w-12 h-12 rounded-full bg-white/3 border border-white/10 flex items-center justify-center transition-all duration-300 hover:bg-[#25D366] hover:border-[#25D366] hover:shadow-[0_0_20px_rgba(37,211,102,0.4)] group"
@@ -226,7 +285,6 @@ export default function HeroSection() {
               <IoLogoWhatsapp className="w-5 h-5 text-white group-hover:text-white transition-colors" />
             </a>
 
-            {/* LinkedIn */}
             <a
               href="https://www.linkedin.com/in/ma252002/"
               target="_blank"
@@ -237,7 +295,6 @@ export default function HeroSection() {
               <FaLinkedin className="w-5 h-5 text-white group-hover:text-white transition-colors" />
             </a>
 
-            {/* Facebook */}
             <a
               href="https://www.facebook.com/mahmoud.osama.550367"
               target="_blank"
@@ -248,7 +305,6 @@ export default function HeroSection() {
               <FaFacebookF className="w-4 h-4 text-white group-hover:text-white transition-colors animate-none" />
             </a>
 
-            {/* GitHub */}
             <a
               href="https://github.com/Mahmud-O"
               target="_blank"
@@ -263,15 +319,18 @@ export default function HeroSection() {
 
         <div
           ref={portraitRef}
-          className="w-full lg:w-[45%] flex justify-center items-center h-full z-10 pt-4 lg:pt-0"
+          className="w-full lg:w-[45%] flex justify-center items-center h-full z-10 pt-2 lg:pt-0"
           style={{ opacity: 0 }}
         >
           {profileImageAvailable ? (
             <img
               id="hero-image"
               src={PROFILE_IMAGE_SRC}
-              alt="Mahmoud Osama Developer"
-              className="w-full max-w-[280px] lg:max-w-xl max-h-[45vh] lg:max-h-[85vh] object-contain drop-shadow-[0_25px_40px_rgba(220,38,38,0.15)] pointer-events-none will-change-transform"
+              alt="Mahmoud Osama, Full-Stack Developer"
+              width={768}
+              height={1154}
+              fetchPriority="high"
+              className="w-full max-w-[260px] sm:max-w-[320px] lg:max-w-xl max-h-[42vh] lg:max-h-[85vh] object-contain drop-shadow-[0_25px_40px_rgba(220,38,38,0.15)] pointer-events-none will-change-transform"
               loading="eager"
               onError={() => setProfileImageAvailable(false)}
             />
@@ -281,6 +340,10 @@ export default function HeroSection() {
             </div>
           )}
         </div>
+      </div>
+
+      <div ref={scrollRef} style={{ opacity: 0 }} className="relative z-10 hidden md:block pb-6 text-slate-500 text-xs tracking-[0.3em] uppercase">
+        Scroll
       </div>
     </section>
   )

@@ -136,13 +136,20 @@ export default function ExperienceSection() {
 
       {/* Massive Background Watermark */}
       <div className="absolute top-10 left-0 w-full flex items-start justify-center pointer-events-none z-0">
-        <h1 className="text-[14vw] sm:text-[16vw] md:text-[18vw] text-white/30 font-black tracking-tighter leading-none whitespace-nowrap uppercase select-none">
+        <div className="text-[clamp(2.25rem,11vw,18vw)] text-white/30 font-black tracking-tighter leading-none whitespace-nowrap uppercase select-none" aria-hidden="true">
           Experience
-        </h1>
+        </div>
       </div>
 
       <div className="relative z-10 w-full max-w-6xl xl:max-w-7xl mx-auto px-6 mb-10 md:mb-20 lg:mb-40">
-        <div ref={headerRef} className="text-center" style={{ opacity: 0 }} />
+        <div ref={headerRef} className="text-center" style={{ opacity: 0 }}>
+          <h2 className="text-[clamp(1.75rem,6vw,3rem)] font-black uppercase tracking-tight text-white">
+            Experience &amp; Education
+          </h2>
+          <p className="text-slate-400 text-base md:text-lg mt-3 max-w-2xl mx-auto">
+            Freelance full-stack developer since 2025 — trained at ITI and Digilians, Egyptian Military Academy.
+          </p>
+        </div>
       </div>
 
       <div ref={timelineRef} className="relative z-10 max-w-6xl xl:max-w-7xl mx-auto px-6 pt-20 md:pt-32">
@@ -383,6 +390,19 @@ function ExperienceCardBody({ item, alignText = 'left' }: ExperienceCardBodyProp
         <p className={`text-slate-400 leading-relaxed text-xs md:text-sm mt-3 ${isAlignedRight ? 'md:text-right text-left' : 'text-left'}`}>
           {item.desc}
         </p>
+        {item.bullets && item.bullets.length > 0 && (
+          <ul className={`mt-3 flex flex-col gap-2 ${isAlignedRight ? 'md:items-end' : 'md:items-start'}`}>
+            {item.bullets.map((bullet) => (
+              <li
+                key={bullet}
+                className={`flex items-start gap-2 text-slate-400 leading-relaxed text-xs md:text-sm ${isAlignedRight ? 'md:flex-row-reverse md:text-right text-left' : 'text-left'}`}
+              >
+                <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: item.accent }} />
+                <span>{bullet}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </motion.div>
   )

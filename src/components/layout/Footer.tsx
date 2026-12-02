@@ -1,6 +1,6 @@
 import { NAV_LINKS } from '@/lib/constants'
 
-const FOOTER_PORTRAIT_SRC = '/img/gen/modern style avatar.png'
+const FOOTER_PORTRAIT_SRC = '/img/gen/modern-style-avatar.webp'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -9,8 +9,8 @@ export default function Footer() {
   return (
     <footer className="w-full bg-[#dc2626] text-black rounded-t-[50px] md:rounded-t-[100px] pt-16 pb-12 px-8 overflow-hidden relative shadow-[0_-20px_50px_rgba(220,38,38,0.15)] z-30 border-t border-red-400/20">
 
-      {/* Massive Infinite Marquee Background Text */}
-      <div className="absolute top-8 md:top-12 left-0 w-full pointer-events-none opacity-[0.06] z-0 flex flex-col gap-0 overflow-hidden select-none">
+      {/* Massive Infinite Marquee Background Text — decorative, aria-hidden, not headings */}
+      <div className="absolute top-8 md:top-12 left-0 w-full pointer-events-none opacity-[0.06] z-0 flex flex-col gap-0 overflow-hidden select-none" aria-hidden="true">
         <style dangerouslySetInnerHTML={{ __html: `
           @keyframes slide-left {
             0% { transform: translateX(0%); }
@@ -30,42 +30,42 @@ export default function Footer() {
 
         {/* Layer 1: Left */}
         <div className="flex whitespace-nowrap animate-slide-left w-max">
-          <h1 className="text-[14vw] lg:text-[7.5vw] font-black uppercase tracking-tighter text-black leading-none pr-8">
+          <div className="text-[clamp(2.5rem,14vw,7.5rem)] font-black uppercase tracking-tighter text-black leading-none pr-8">
             {marqueeText}
-          </h1>
-          <h1 className="text-[14vw] lg:text-[7.5vw] font-black uppercase tracking-tighter text-black leading-none pr-8">
+          </div>
+          <div className="text-[clamp(2.5rem,14vw,7.5rem)] font-black uppercase tracking-tighter text-black leading-none pr-8">
             {marqueeText}
-          </h1>
+          </div>
         </div>
 
         {/* Layer 2: Right */}
         <div className="flex whitespace-nowrap animate-slide-right w-max">
-          <h1 className="text-[14vw] lg:text-[7.5vw] font-black uppercase tracking-tighter text-black leading-none pr-8">
+          <div className="text-[clamp(2.5rem,14vw,7.5rem)] font-black uppercase tracking-tighter text-black leading-none pr-8">
             {marqueeText}
-          </h1>
-          <h1 className="text-[14vw] lg:text-[7.5vw] font-black uppercase tracking-tighter text-black leading-none pr-8">
+          </div>
+          <div className="text-[clamp(2.5rem,14vw,7.5rem)] font-black uppercase tracking-tighter text-black leading-none pr-8">
             {marqueeText}
-          </h1>
+          </div>
         </div>
 
         {/* Layer 3: Left */}
         <div className="flex whitespace-nowrap animate-slide-left w-max">
-          <h1 className="text-[14vw] lg:text-[7.5vw] font-black uppercase tracking-tighter text-black leading-none pr-8">
+          <div className="text-[clamp(2.5rem,14vw,7.5rem)] font-black uppercase tracking-tighter text-black leading-none pr-8">
             {marqueeText}
-          </h1>
-          <h1 className="text-[14vw] lg:text-[7.5vw] font-black uppercase tracking-tighter text-black leading-none pr-8">
+          </div>
+          <div className="text-[clamp(2.5rem,14vw,7.5rem)] font-black uppercase tracking-tighter text-black leading-none pr-8">
             {marqueeText}
-          </h1>
+          </div>
         </div>
 
         {/* Layer 4: Right (LinkedIn Focus) */}
         <div className="flex whitespace-nowrap animate-slide-right w-max">
-          <h1 className="text-[14vw] lg:text-[7.5vw] font-black uppercase tracking-tighter text-black leading-none pr-8">
+          <div className="text-[clamp(2.5rem,14vw,7.5rem)] font-black uppercase tracking-tighter text-black leading-none pr-8">
             {"FOLLOW ON LINKEDIN • ".repeat(8)}
-          </h1>
-          <h1 className="text-[14vw] lg:text-[7.5vw] font-black uppercase tracking-tighter text-black leading-none pr-8">
+          </div>
+          <div className="text-[clamp(2.5rem,14vw,7.5rem)] font-black uppercase tracking-tighter text-black leading-none pr-8">
             {"FOLLOW ON LINKEDIN • ".repeat(8)}
-          </h1>
+          </div>
         </div>
       </div>
 
@@ -77,14 +77,17 @@ export default function Footer() {
           <img
             src={FOOTER_PORTRAIT_SRC}
             alt="Mahmoud Osama Footer Portrait"
-            className="w-64 h-64 md:w-80 md:h-80 lg:w-[420px] lg:h-[420px] object-contain drop-shadow-[0_25px_35px_rgba(0,0,0,0.35)] mb-6 select-none"
+            width={640}
+            height={1111}
+            decoding="async"
+            className="w-56 h-56 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-[420px] lg:h-[420px] object-contain drop-shadow-[0_25px_35px_rgba(0,0,0,0.35)] mb-6 select-none"
             loading="lazy"
           />
 
           {/* Action Buttons */}
           <div className="flex items-center gap-4">
             <a
-              href="https://linkedin.com/in/mahmoud25osama"
+              href="https://www.linkedin.com/in/ma252002/"
               target="_blank"
               rel="noreferrer"
               className="bg-black hover:bg-zinc-900 text-white font-bold py-3.5 px-8 md:px-12 rounded-xl transition-all shadow-lg hover:shadow-black/25 text-xs md:text-sm tracking-widest uppercase"
@@ -104,12 +107,12 @@ export default function Footer() {
 
         {/* Logo and Tagline */}
         <div className="flex flex-col items-center text-center">
-          <a href="#" className="text-4xl md:text-5xl font-black tracking-tight flex items-center gap-1.5 select-none">
+          <a href="#hero" className="text-4xl md:text-5xl font-black tracking-tight flex items-center gap-1.5 select-none">
             <span className="text-black">Mahmoud</span>
             <span className="text-white drop-shadow-md"> Osama.</span>
           </a>
           <p className="mt-4 text-zinc-900 font-medium max-w-md text-sm md:text-base leading-relaxed px-4">
-            Crafting responsive, secure, and beautiful Full stack applications with modern layouts and fluid animations.
+            Fast, responsive and secure full-stack web apps — built with the MERN stack to turn your visitors into customers.
           </p>
         </div>
 
@@ -133,8 +136,8 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between w-full max-w-4xl text-xs font-bold text-zinc-800 text-center md:text-left gap-4 md:gap-0">
           <p className="px-4">© {year} Mahmoud Osama. All rights reserved.</p>
           <div className="flex flex-wrap justify-center gap-6">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+            <a href="/privacy.html" className="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="/terms.html" className="hover:text-white transition-colors">Terms of Service</a>
           </div>
         </div>
       </div>

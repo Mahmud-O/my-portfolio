@@ -35,6 +35,7 @@ export interface TimelineItem {
   role: string
   org: string
   desc: string
+  bullets?: string[]
   accent: string
   icon: IconType
   type: 'experience' | 'education'
