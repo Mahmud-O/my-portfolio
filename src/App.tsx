@@ -52,10 +52,10 @@ function DeferredBackToTop() {
 }
 
 function App() {
-  // Order: the interactive PORTFOLIO canvas is the first section in normal
-  // flow (no fixed layer, no 100vh spacer), then the Hero. ContactSection
-  // is the single contact section — no duplicate CTA band before the Footer.
-  // The preloader runs at most ~1s and is skipped on repeat visits.
+  // Order: the original fixed full-screen PORTFOLIO canvas sits above the
+  // Hero until the user scrolls — that is the original behaviour. The
+  // preloader runs at most ~1s and is skipped on repeat visits.
+  // ContactSection is the single contact section — no duplicate CTA band.
   const [showPreloader] = useState(shouldShowPreloader)
   const [isSiteLoaded, setIsSiteLoaded] = useState(!showPreloader)
 
@@ -86,10 +86,13 @@ function App() {
         <SmoothScroll />
         <Navbar />
 
-        {/* Canvas first: interactive PORTFOLIO intro, in flow, ~78svh on mobile */}
-        <PortfolioReveal />
+        {/* Fixed Background Layer for Flashlight Portfolio Reveal */}
+        <div className="fixed top-0 left-0 w-full h-screen z-0 pointer-events-auto">
+          <PortfolioReveal />
+        </div>
 
-        <main className="relative w-full overflow-hidden bg-black z-10">
+        {/* Scrolling Overlay Content */}
+        <main className="relative w-full overflow-hidden bg-black mt-[100vh] z-10 shadow-[0_-20px_50px_rgba(220,38,38,0.15)] border-t border-white/10">
           <HeroSection />
           <WelcomeSection />
           <ExperienceSection />

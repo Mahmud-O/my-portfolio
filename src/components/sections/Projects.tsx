@@ -292,22 +292,16 @@ export default function ProjectsSection() {
                 >
                   <div className="w-full h-full rounded-[24px] md:rounded-[28px] overflow-hidden border border-white/10 bg-[#111111]/80 backdrop-blur-md shadow-[0_15px_35px_rgba(0,0,0,0.4)] transition-all duration-500 group hover:scale-[1.03] hover:shadow-[0_30px_60px_rgba(220,38,38,0.2)] hover:-translate-y-2 cursor-pointer relative z-10 will-change-transform">
                     <img src={project.image} alt={project.title} width={900} height={434} loading="lazy" decoding="async" className="w-full h-full object-cover" />
-
-                    {/* Explore Overlay — always visible: title + outcome + tech + live link */}
+                    
+                    {/* Explore Overlay */}
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-5"
+                      className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"
                     >
-                      <h3 className="text-white font-bold text-base md:text-lg mb-1">{project.title}</h3>
-                      <p className="text-slate-300 text-xs leading-relaxed line-clamp-2 mb-2">{project.description}</p>
-                      <span className="flex flex-wrap gap-1 mb-2">
-                        {project.tags.slice(0, 3).map((tag) => (
-                          <span key={tag} className="rounded-full border border-white/15 bg-white/10 px-2 py-0.5 text-[10px] font-medium text-white/90">{tag}</span>
-                        ))}
-                      </span>
-                      <span className="text-[#ef4444] font-mono tracking-wider text-[10px] md:text-xs font-semibold">EXPLORE // Live Project &rarr;</span>
+                      <h3 className="text-white font-bold text-base md:text-lg mb-1 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">{project.title}</h3>
+                      <span className="text-[#dc2626] font-mono tracking-wider text-[10px] md:text-xs font-semibold translate-y-4 group-hover:translate-y-0 transition-transform duration-300">EXPLORE // Live Project</span>
                     </a>
                     
                     {/* Glow ring on hover */}
@@ -363,7 +357,7 @@ export default function ProjectsSection() {
               {/* Permanent Gradient Overlay for Mobile */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent flex flex-col justify-end p-5">
                 {/* Year badge top */}
-                <div className="absolute top-4 right-4 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-mono font-medium text-white/80 border border-white/10 uppercase">
+                <div className="absolute top-4 right-4 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full text-[9px] font-mono font-medium text-white/80 border border-white/10 uppercase">
                   {project.year || 2025}
                 </div>
 
@@ -373,7 +367,7 @@ export default function ProjectsSection() {
                 </h3>
 
                 {/* Description snippet */}
-                <p className="text-slate-300 text-xs line-clamp-2 leading-relaxed mb-3">
+                <p className="text-slate-300 text-[11px] line-clamp-2 leading-relaxed mb-3">
                   {project.description}
                 </p>
 
@@ -382,7 +376,7 @@ export default function ProjectsSection() {
                   {project.tags.slice(0, 3).map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-white/10 bg-white/10 backdrop-blur-sm px-2 py-0.5 text-[10px] font-medium text-white/90"
+                      className="rounded-full border border-white/10 bg-white/10 backdrop-blur-sm px-2 py-0.5 text-[9px] font-medium text-white/90"
                     >
                       {tag}
                     </span>

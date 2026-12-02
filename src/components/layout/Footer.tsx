@@ -84,9 +84,25 @@ export default function Footer() {
             loading="lazy"
           />
 
-          {/* No Follow / Message buttons here — ContactSection above is the
-              single place with the contact links, so they are not repeated
-              a third time in the footer. */}
+          {/* Action Buttons */}
+          <div className="flex items-center gap-4">
+            <a
+              href="https://www.linkedin.com/in/ma252002/"
+              target="_blank"
+              rel="noreferrer"
+              className="bg-black hover:bg-zinc-900 text-white font-bold py-3.5 px-8 md:px-12 rounded-xl transition-all shadow-lg hover:shadow-black/25 text-xs md:text-sm tracking-widest uppercase"
+            >
+              Follow
+            </a>
+            <a
+              href="https://wa.me/201016074277"
+              target="_blank"
+              rel="noreferrer"
+              className="bg-zinc-100 hover:bg-white text-zinc-900 font-bold py-3.5 px-8 md:px-12 rounded-xl transition-all shadow-lg hover:shadow-white/20 text-xs md:text-sm tracking-widest uppercase"
+            >
+              Message
+            </a>
+          </div>
         </div>
 
         {/* Logo and Tagline */}
