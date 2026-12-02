@@ -132,12 +132,11 @@ export default function WelcomeSection() {
     <section
       ref={sectionRef}
       id="welcome"
-      className="relative w-full h-[200vh] bg-transparent text-white flex flex-col items-center justify-start overflow-hidden pointer-events-none"
+      className="relative w-full bg-transparent text-white flex flex-col items-center justify-start overflow-hidden pointer-events-none"
     >
-      {/* Screen 1: Welcome Watermark Banner */}
-      
-      <div className="w-full h-screen text-center z-0 flex flex-col items-center justify-center relative">
-        <h2 className="welcome-huge-text text-[clamp(3rem,20vw,14vw)] font-black uppercase tracking-tighter text-white leading-none whitespace-nowrap px-4">
+      {/* Screen 1: Welcome Watermark Banner — compact on mobile, full screen on desktop */}
+      <div className="w-full h-[55svh] md:h-screen text-center z-0 flex flex-col items-center justify-center relative">
+        <h2 className="welcome-huge-text text-[clamp(2.5rem,18vw,14vw)] font-black uppercase tracking-tighter text-white leading-none whitespace-nowrap px-4">
           WELCOME
         </h2>
         <p className="welcome-huge-text mt-2 text-zinc-500 font-medium tracking-widest uppercase text-xs md:text-base">

@@ -78,30 +78,33 @@ export default function HeroSection() {
         tl.fromTo(ctaRef.current, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, 0.75)
         tl.fromTo(scrollRef.current, { opacity: 0 }, { opacity: 1, duration: 0.6 }, 1.1)
 
-        // Scroll Parallax for Hero Image
-        gsap.to(portraitRef.current, {
-          y: 100,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1.2,
-          },
-        })
+        // Scroll Parallax for Hero Image + Text — desktop only. On mobile the
+        // scrub fade left the hero black when scrolling back to the top, and
+        // the entrance animation is enough on a phone.
+        if (window.innerWidth >= 768 && !window.matchMedia('(pointer: coarse)').matches) {
+          gsap.to(portraitRef.current, {
+            y: 100,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 1.2,
+            },
+          })
 
-        // Scroll Parallax for Text Content (fades and moves up)
-        gsap.to(textRef.current, {
-          y: -50,
-          opacity: 0,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1.2,
-          },
-        })
+          gsap.to(textRef.current, {
+            y: -50,
+            opacity: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 1.2,
+            },
+          })
+        }
       }, containerRef)
 
       cleanup = () => ctx.revert()

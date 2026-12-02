@@ -50,7 +50,7 @@ export default function ContactSection() {
     <div id="contact" className="relative z-20 w-full bg-black">
       <section
         ref={sectionRef}
-        className="w-full bg-[#050505] rounded-t-2xl border-t border-white/5 min-h-screen flex flex-col items-center justify-center py-32 px-4 overflow-hidden relative"
+        className="w-full bg-[#050505] rounded-t-2xl border-t border-white/5 min-h-screen flex flex-col items-center justify-center py-20 md:py-32 px-4 overflow-hidden relative"
       >
         {/* Big Bold Background Font — decorative, not a heading */}
         <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none select-none" aria-hidden="true">
@@ -74,7 +74,7 @@ export default function ContactSection() {
         </a>
 
         {/* Circular Contact Buttons (Email, WhatsApp, LinkedIn, Facebook, GitHub) */}
-        <div className="flex flex-wrap justify-center gap-4 sm:gap-5 md:gap-10 w-full max-w-4xl relative z-10 mb-20 px-4">
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-5 md:gap-10 w-full max-w-4xl relative z-10 mb-14 md:mb-20 px-4">
           {/* Email */}
           <a
             href="mailto:mahmoud4h5@gmail.com"

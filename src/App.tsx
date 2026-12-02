@@ -11,7 +11,7 @@ import ExperienceSection from './components/sections/Experience'
 import ServicesSection from './components/sections/Services'
 import ProjectsSection from './components/sections/Projects'
 import ContactSection from './components/sections/Contact'
-import { WhyHireMe, CtaBand } from './components/sections/CtaBand'
+import { WhyHireMe } from './components/sections/WhyHireMe'
 import Footer from './components/layout/Footer'
 
 const BackToTopLazy = lazy(() => import('./components/ui/BackToTop'))
@@ -52,8 +52,9 @@ function DeferredBackToTop() {
 }
 
 function App() {
-  // First paint is the Hero, not a 100vh art screen: the PortfolioReveal
-  // now lives further down the page as an interactive interlude.
+  // Order: the interactive PORTFOLIO canvas is the first section in normal
+  // flow (no fixed layer, no 100vh spacer), then the Hero. ContactSection
+  // is the single contact section — no duplicate CTA band before the Footer.
   // The preloader runs at most ~1s and is skipped on repeat visits.
   const [showPreloader] = useState(shouldShowPreloader)
   const [isSiteLoaded, setIsSiteLoaded] = useState(!showPreloader)
@@ -85,21 +86,19 @@ function App() {
         <SmoothScroll />
         <Navbar />
 
-        {/* Hero is the first viewport: value proposition + CTAs above the fold */}
+        {/* Canvas first: interactive PORTFOLIO intro, in flow, ~78svh on mobile */}
+        <PortfolioReveal />
+
         <main className="relative w-full overflow-hidden bg-black z-10">
           <HeroSection />
           <WelcomeSection />
           <ExperienceSection />
         </main>
 
-        {/* Interactive portrait interlude — no longer blocks the first paint */}
-        <PortfolioReveal />
-
         <ProjectsSection />
         <ServicesSection />
         <WhyHireMe />
         <ContactSection />
-        <CtaBand />
         <Footer />
         <DeferredBackToTop />
       </div>

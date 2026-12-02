@@ -73,36 +73,20 @@ export default function Footer() {
 
         {/* Profile Card Area */}
         <div className="flex flex-col items-center justify-center w-full mb-4 z-10">
-          {/* Profile Image */}
+          {/* Profile Image — compact on mobile so the footer stays short */}
           <img
             src={FOOTER_PORTRAIT_SRC}
             alt="Mahmoud Osama Footer Portrait"
             width={640}
             height={1111}
             decoding="async"
-            className="w-56 h-56 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-[420px] lg:h-[420px] object-contain drop-shadow-[0_25px_35px_rgba(0,0,0,0.35)] mb-6 select-none"
+            className="w-40 h-40 sm:w-56 sm:h-56 md:w-80 md:h-80 lg:w-[420px] lg:h-[420px] object-contain drop-shadow-[0_25px_35px_rgba(0,0,0,0.35)] mb-6 select-none"
             loading="lazy"
           />
 
-          {/* Action Buttons */}
-          <div className="flex items-center gap-4">
-            <a
-              href="https://www.linkedin.com/in/ma252002/"
-              target="_blank"
-              rel="noreferrer"
-              className="bg-black hover:bg-zinc-900 text-white font-bold py-3.5 px-8 md:px-12 rounded-xl transition-all shadow-lg hover:shadow-black/25 text-xs md:text-sm tracking-widest uppercase"
-            >
-              Follow
-            </a>
-            <a
-              href="https://wa.me/+201016074277"
-              target="_blank"
-              rel="noreferrer"
-              className="bg-zinc-100 hover:bg-white text-zinc-900 font-bold py-3.5 px-8 md:px-12 rounded-xl transition-all shadow-lg hover:shadow-white/20 text-xs md:text-sm tracking-widest uppercase"
-            >
-              Message
-            </a>
-          </div>
+          {/* No Follow / Message buttons here — ContactSection above is the
+              single place with the contact links, so they are not repeated
+              a third time in the footer. */}
         </div>
 
         {/* Logo and Tagline */}
