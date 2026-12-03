@@ -1,22 +1,6 @@
-# Original source media kept locally, but not needed by the deployed app.
-public/img/*.png
-public/img/*.jpg
-public/img/*.svg
-
-# Runtime assets used by the site.
-!public/img/Mahmoud Osama Logo.svg
-!public/img/logo-*.png
-!public/img/personal-portrait-*.jpg
-!public/img/projects/*.jpg
-
-# Build, IDE, and Agent directories
+# Minimal: the new site serves public/img locally, so images must deploy.
 node_modules
 dist
 .git
 .idea
 .vercel
-.agents
-.claude
-.codex
-bun.lock
-package-lock.json
