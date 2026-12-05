@@ -203,7 +203,7 @@ export default function Services() {
       >
         {/* Section header — inside the section so it shares the section
             background and the dynamic per-card colour fades. */}
-        <div className="relative z-20 shrink-0 px-5 pt-20 sm:px-8 md:mb-[-40px]">
+        <div className="relative z-20 shrink-0 px-5 pt-20 sm:px-8 md:mb-[-8px]">
           <div className="mx-auto max-w-6xl">
             <SectionHeading
               scene="Scene 05 · Services"
@@ -273,7 +273,7 @@ export default function Services() {
               }}
               className={`relative z-10 pointer-events-auto shrink-0 snap-center will-change-transform md:absolute ${
                 service.isVirtual ? 'hidden opacity-0! pointer-events-none! md:flex' : ''
-              } w-[80vw] sm:w-[350px] md:w-[420px] h-[460px] md:h-[530px] rounded-[30px] flex flex-col justify-between`}
+              } w-[80vw] sm:w-[350px] md:w-[420px] h-[460px] md:h-[465px] rounded-[30px] flex flex-col justify-between`}
             >
               {!service.isVirtual && <ServiceCard service={service} index={i} />}
             </div>
