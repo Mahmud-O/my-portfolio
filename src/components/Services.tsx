@@ -156,10 +156,10 @@ export default function Services() {
         updateCards(0)
 
         ScrollTrigger.create({
-          // Pin the CAROUSEL, not the section: the header scrolls up out
-          // of view first, then the full-size cards play pinned in the
-          // viewport. pinType 'transform' because the section carries a
-          // perspective, which would break fixed-position pinning.
+          // Pin the CAROUSEL WRAPPER, not the section: the header scrolls
+          // up out of view first, then the full-size cards play pinned in
+          // the viewport. pinType 'transform' because the section carries
+          // a perspective, which would break fixed-position pinning.
           trigger: carouselRef.current,
           start: 'top top',
           end: '+=500%',
@@ -252,19 +252,21 @@ export default function Services() {
           />
         ))}
 
-        {/* Circular carousel (desktop) / snap slider (mobile).
-            On desktop the carousel is its own full viewport height so the
-            530px cards sit centred with room to spare. */}
+        {/* Carousel wrapper — the pinned element on desktop (md:h-screen).
+            It holds the watermark AND the carousel: the watermark is a
+            sibling of the horizontal scroller, not a child of it, so on
+            mobile it cannot slide away with the cards when the user swipes
+            — it stays centred behind them, like the old site. */}
         <div
           ref={carouselRef}
-          className="relative z-10 flex w-full touch-pan-x touch-pan-y items-center gap-5 overflow-x-auto overflow-y-hidden px-[10vw] snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:h-screen md:justify-center md:gap-0 md:overflow-visible md:px-0 md:transform-3d"
-          onScroll={handleMobileScroll}
+          className="relative z-10 md:h-screen md:transform-3d"
         >
-          {/* Watermark titles — inside the carousel (the pinned element)
-              so the watermark stays centred behind the cards for the whole
-              pin, like the old site. It is absolute + pointer-events-none,
-              so it never intercepts scrolling or shifts the cards. */}
-          <div className="pointer-events-none absolute top-0 left-0 z-0 flex h-full w-full items-center justify-center select-none">
+          {/* Watermark titles — absolute in the wrapper (the pinned
+              element), so it stays centred behind the cards for the whole
+              pin on desktop and stays put on mobile swipes. It is
+              pointer-events-none, so it never intercepts scrolling or
+              shifts the cards. */}
+          <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center select-none">
             {displayServices.map((_, i) => (
               <div
                 key={`text-${i}`}
@@ -280,19 +282,27 @@ export default function Services() {
             ))}
           </div>
 
-          {displayServices.map((service, i) => (
-            <div
-              key={service.title || `virtual-${i}`}
-              ref={(el) => {
-                cardsRef.current[i] = el
-              }}
-              className={`relative z-10 pointer-events-auto shrink-0 snap-center will-change-transform md:absolute ${
-                service.isVirtual ? 'hidden opacity-0! pointer-events-none! md:flex' : ''
-              } w-[80vw] sm:w-[350px] md:w-[420px] h-[460px] md:h-[530px] rounded-[30px] flex flex-col justify-between`}
-            >
-              {!service.isVirtual && <ServiceCard service={service} index={i} />}
-            </div>
-          ))}
+          {/* Circular carousel (desktop) / snap slider (mobile).
+              On desktop it fills the pinned wrapper so the 530px cards sit
+              centred with room to spare. */}
+          <div
+            className="relative z-10 flex h-full w-full touch-pan-x touch-pan-y items-center gap-5 overflow-x-auto overflow-y-hidden px-[10vw] snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:h-full md:justify-center md:gap-0 md:overflow-visible md:px-0 md:transform-3d"
+            onScroll={handleMobileScroll}
+          >
+            {displayServices.map((service, i) => (
+              <div
+                key={service.title || `virtual-${i}`}
+                ref={(el) => {
+                  cardsRef.current[i] = el
+                }}
+                className={`relative z-10 pointer-events-auto shrink-0 snap-center will-change-transform md:absolute ${
+                  service.isVirtual ? 'hidden opacity-0! pointer-events-none! md:flex' : ''
+                } w-[80vw] sm:w-[350px] md:w-[420px] h-[460px] md:h-[530px] rounded-[30px] flex flex-col justify-between`}
+              >
+                {!service.isVirtual && <ServiceCard service={service} index={i} />}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </div>
