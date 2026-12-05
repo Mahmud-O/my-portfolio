@@ -84,7 +84,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
           ))}
         </p>
         <p className="intro-tag mt-5 font-mono text-[11px] tracking-[0.2em] text-zinc-400 uppercase sm:text-sm sm:tracking-[0.25em]">
-          Full-Stack Developer · MERN
+          Full-Stack Developer
         </p>
         <div className="intro-bar mt-10 h-[3px] w-56 overflow-hidden rounded bg-white/10 sm:w-72">
           <div className="intro-bar-fill h-full w-full origin-left bg-[#dc2626]" />
