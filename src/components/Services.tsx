@@ -176,10 +176,16 @@ export default function Services() {
           }
         })
         bgRefs.current.forEach((bg, i) => {
-          if (bg) gsap.set(bg, { clearProps: 'opacity', opacity: i === 0 ? 1 : 0 })
+          if (bg) {
+            gsap.set(bg, { clearProps: 'opacity' })
+            gsap.set(bg, { opacity: i === 0 ? 1 : 0 })
+          }
         })
         textRefs.current.forEach((txt, i) => {
-          if (txt) gsap.set(txt, { clearProps: 'opacity', opacity: i === 0 ? 1 : 0 })
+          if (txt) {
+            gsap.set(txt, { clearProps: 'opacity' })
+            gsap.set(txt, { opacity: i === 0 ? 1 : 0 })
+          }
         })
       })
     }, sectionRef)
@@ -190,21 +196,23 @@ export default function Services() {
 
   return (
     <div id="services" className="relative">
-      <div className="px-5 pt-20 sm:px-8 sm:pt-28">
-        <div className="mx-auto max-w-6xl">
-          <SectionHeading
-            scene="Scene 05 · Services"
-            title="What I build for you."
-            sub="From the first sketch to a live product — one developer, end to end. Swipe through the services."
-          />
-        </div>
-      </div>
-
       <section
         ref={sectionRef}
         aria-label="Services"
-        className="relative flex h-screen w-full items-center justify-center overflow-hidden border-t border-white/5 bg-[#050505] md:perspective-[1000px]"
+        className="relative flex min-h-screen w-full flex-col overflow-hidden border-t border-white/5 bg-[#050505] md:perspective-[1000px]"
       >
+        {/* Section header — inside the section so it shares the section
+            background and the dynamic per-card colour fades. */}
+        <div className="relative z-20 shrink-0 px-5 pt-20 sm:px-8 md:mb-[-40px]">
+          <div className="mx-auto max-w-6xl">
+            <SectionHeading
+              scene="Scene 05 · Services"
+              title="What I build for you."
+              sub="From the first sketch to a live product — one developer, end to end. Swipe through the services."
+            />
+          </div>
+        </div>
+
         {/* Background orbs */}
         <div className="pointer-events-none absolute inset-0 z-10 opacity-20" aria-hidden="true">
           <div
@@ -236,7 +244,7 @@ export default function Services() {
         ))}
 
         {/* Watermark titles */}
-        <div className="pointer-events-none absolute top-10 left-0 z-0 flex h-fit w-full items-start justify-center select-none md:top-0 md:h-full md:items-center">
+        <div className="pointer-events-none absolute top-0 left-0 z-0 flex h-full w-full items-center justify-center select-none">
           {displayServices.map((_, i) => (
             <div
               key={`text-${i}`}
@@ -254,7 +262,7 @@ export default function Services() {
 
         {/* Circular carousel (desktop) / snap slider (mobile) */}
         <div
-          className="relative z-10 flex h-full w-full touch-pan-x touch-pan-y items-center gap-5 overflow-x-auto overflow-y-hidden px-[10vw] snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:justify-center md:gap-0 md:overflow-visible md:px-0 md:transform-3d"
+          className="relative z-10 flex w-full shrink-0 grow basis-auto touch-pan-x touch-pan-y items-center gap-5 overflow-x-auto overflow-y-hidden px-[10vw] snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:justify-center md:gap-0 md:overflow-visible md:px-0 md:transform-3d"
           onScroll={handleMobileScroll}
         >
           {displayServices.map((service, i) => (
