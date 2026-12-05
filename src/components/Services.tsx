@@ -41,6 +41,7 @@ const servicesBgColors = [
  */
 export default function Services() {
   const sectionRef = useRef<HTMLElement>(null)
+  const carouselRef = useRef<HTMLDivElement>(null)
   const cardsRef = useRef<(HTMLDivElement | null)[]>([])
   const bgRefs = useRef<(HTMLDivElement | null)[]>([])
   const textRefs = useRef<(HTMLDivElement | null)[]>([])
@@ -155,10 +156,16 @@ export default function Services() {
         updateCards(0)
 
         ScrollTrigger.create({
-          trigger: sectionRef.current,
+          // Pin the CAROUSEL, not the section: the header scrolls up out
+          // of view first, then the full-size cards play pinned in the
+          // viewport. pinType 'transform' because the section carries a
+          // perspective, which would break fixed-position pinning.
+          trigger: carouselRef.current,
           start: 'top top',
           end: '+=500%',
           pin: true,
+          pinType: 'transform',
+          anticipatePin: 1,
           scrub: 1,
           onUpdate: (self) => {
             const p = self.progress * (displayServices.length - 1)
@@ -199,11 +206,13 @@ export default function Services() {
       <section
         ref={sectionRef}
         aria-label="Services"
-        className="relative flex min-h-screen w-full flex-col overflow-hidden border-t border-white/5 bg-[#050505] md:perspective-[1000px]"
+        className="relative min-h-screen w-full overflow-hidden border-t border-white/5 bg-[#050505] md:perspective-[1000px]"
       >
         {/* Section header — inside the section so it shares the section
-            background and the dynamic per-card colour fades. */}
-        <div className="relative z-20 shrink-0 px-5 pt-20 sm:px-8 md:mb-[-8px]">
+            background and the dynamic per-card colour fades. It scrolls
+            up out of view before the carousel pins; it does not need to
+            stay visible in the viewport. */}
+        <div className="relative z-20 px-5 pt-20 sm:px-8">
           <div className="mx-auto max-w-6xl">
             <SectionHeading
               scene="Scene 05 · Services"
@@ -243,28 +252,34 @@ export default function Services() {
           />
         ))}
 
-        {/* Watermark titles */}
-        <div className="pointer-events-none absolute top-0 left-0 z-0 flex h-full w-full items-center justify-center select-none">
-          {displayServices.map((_, i) => (
-            <div
-              key={`text-${i}`}
-              ref={(el) => {
-                textRefs.current[i] = el
-              }}
-              className="absolute text-[22vw] leading-none font-black tracking-tighter whitespace-nowrap text-white/10 uppercase mix-blend-overlay md:text-[18vw] md:text-transparent"
-              style={{ WebkitTextStroke: '2px rgba(255,255,255,0.15)', opacity: 0 }}
-              aria-hidden="true"
-            >
-              SERVICES
-            </div>
-          ))}
-        </div>
-
-        {/* Circular carousel (desktop) / snap slider (mobile) */}
+        {/* Circular carousel (desktop) / snap slider (mobile).
+            On desktop the carousel is its own full viewport height so the
+            530px cards sit centred with room to spare. */}
         <div
-          className="relative z-10 flex w-full shrink-0 grow basis-auto touch-pan-x touch-pan-y items-center gap-5 overflow-x-auto overflow-y-hidden px-[10vw] snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:justify-center md:gap-0 md:overflow-visible md:px-0 md:transform-3d"
+          ref={carouselRef}
+          className="relative z-10 flex w-full touch-pan-x touch-pan-y items-center gap-5 overflow-x-auto overflow-y-hidden px-[10vw] snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:h-screen md:justify-center md:gap-0 md:overflow-visible md:px-0 md:transform-3d"
           onScroll={handleMobileScroll}
         >
+          {/* Watermark titles — inside the carousel (the pinned element)
+              so the watermark stays centred behind the cards for the whole
+              pin, like the old site. It is absolute + pointer-events-none,
+              so it never intercepts scrolling or shifts the cards. */}
+          <div className="pointer-events-none absolute top-0 left-0 z-0 flex h-full w-full items-center justify-center select-none">
+            {displayServices.map((_, i) => (
+              <div
+                key={`text-${i}`}
+                ref={(el) => {
+                  textRefs.current[i] = el
+                }}
+                className="absolute text-[22vw] leading-none font-black tracking-tighter whitespace-nowrap text-white/10 uppercase mix-blend-overlay md:text-[18vw] md:text-transparent"
+                style={{ WebkitTextStroke: '2px rgba(255,255,255,0.15)', opacity: 0 }}
+                aria-hidden="true"
+              >
+                SERVICES
+              </div>
+            ))}
+          </div>
+
           {displayServices.map((service, i) => (
             <div
               key={service.title || `virtual-${i}`}
@@ -273,7 +288,7 @@ export default function Services() {
               }}
               className={`relative z-10 pointer-events-auto shrink-0 snap-center will-change-transform md:absolute ${
                 service.isVirtual ? 'hidden opacity-0! pointer-events-none! md:flex' : ''
-              } w-[80vw] sm:w-[350px] md:w-[420px] h-[460px] md:h-[465px] rounded-[30px] flex flex-col justify-between`}
+              } w-[80vw] sm:w-[350px] md:w-[420px] h-[460px] md:h-[530px] rounded-[30px] flex flex-col justify-between`}
             >
               {!service.isVirtual && <ServiceCard service={service} index={i} />}
             </div>
